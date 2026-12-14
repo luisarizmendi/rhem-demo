@@ -777,6 +777,9 @@ jobs:
             echo "No config.toml found for ${{ matrix.dir }}, proceeding without custom configuration"
           fi
 
+          echo "=== Subscription files that will be passed to bootc-image-builder ==="
+          ls -la /etc/pki/entitlement /etc/rhsm/ca || true
+
           podman run \
             --rm \
             --privileged \
@@ -784,6 +787,8 @@ jobs:
             --security-opt label=type:unconfined_t \
             -v ${OUTPUT_DIR}:/output \
             -v /var/lib/containers/storage:/var/lib/containers/storage \
+            -v /etc/pki/entitlement:/etc/pki/entitlement:ro \
+            -v /etc/rhsm:/etc/rhsm:ro \
             ${CONFIG_MOUNT} \
             quay.io/centos-bootc/bootc-image-builder:latest \
             --type ${{ matrix.format }} \
