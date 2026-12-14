@@ -640,7 +640,7 @@ jobs:
       IMAGE_PREFIX: "${{ needs.setup.outputs.image_prefix }}"
     container:
       image: registry.access.redhat.com/ubi9/ubi
-      options: --privileged --user root -v /mnt:/mnt
+      options: --privileged --user root -v /mnt:/mnt -v /var/lib/containers/storage:/var/lib/containers/storage
     permissions:
       contents: write
       packages: write
