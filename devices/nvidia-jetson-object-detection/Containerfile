@@ -106,4 +106,3 @@ RUN /usr/local/bin/embed_image.sh quay.io/luisarizmendi/object-detection-custom-
 RUN /usr/local/bin/embed_image.sh quay.io/luisarizmendi/object-detection-custom-inference-tensorrt-jetson:latest --user detector
 RUN /usr/local/bin/embed_image.sh quay.io/luisarizmendi/object-detection-custom-stream-viewer:latest --user detector
 
-
