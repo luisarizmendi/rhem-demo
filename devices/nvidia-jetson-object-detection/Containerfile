@@ -51,6 +51,13 @@ RUN curl -s -L https://nvidia.github.io/libnvidia-container/stable/rpm/nvidia-co
 ### Copy files
 COPY files/ /
 
+### Copy model (split to create a new layer -> smaller upgrades)
+COPY models/model.onnx /usr/local/share/models/model.onnx
+# If you want to speed up the start, copy the .engine too
+#COPY models/model.engine /usr/local/share/models/model.engine
+
+
+
 RUN chmod -R 600 /etc/NetworkManager/system-connections/ && \
     chmod +x /usr/local/bin/* && \
     systemctl enable mac-hostname.service && \

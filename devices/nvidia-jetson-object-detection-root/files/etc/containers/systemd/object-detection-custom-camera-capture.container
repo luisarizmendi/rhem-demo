@@ -5,8 +5,8 @@
 # Falls back to looping video files from VID_DIR if no camera is found.
 #
 # Enable:
-#   systemctl --user daemon-reload
-#   systemctl --user start object-detection-custom-camera-capture
+#   systemctl daemon-reload
+#   systemctl start object-detection-custom-camera-capture
 
 [Unit]
 Description=Camera Capture — USB cam (auto-detect) or video fallback → shared memory
@@ -16,7 +16,6 @@ After=network.target
 Image=quay.io/luisarizmendi/object-detection-custom-camera-capture:latest
 ContainerName=object-detection-custom-camera-capture
 
-UserNS=keep-id:uid=1000,gid=39
 PodmanArgs=--group-add=keep-groups
 
 Volume=/dev/shm:/dev/shm
@@ -50,7 +49,7 @@ Environment=EXIT_ON_HOST_CAMERA=1
 [Service]
 Restart=always
 RestartSec=3
-ExecStartPre=-/usr/bin/systemctl --user daemon-reload
+ExecStartPre=-/usr/bin/systemctl daemon-reload
 
 [Install]
 WantedBy=default.target

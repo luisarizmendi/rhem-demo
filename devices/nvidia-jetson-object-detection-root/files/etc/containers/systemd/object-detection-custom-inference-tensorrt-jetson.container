@@ -9,8 +9,8 @@
 # The volume below persists the engine so subsequent starts are instant.
 #
 # Enable:
-#   systemctl --user daemon-reload
-#   systemctl --user start object-detection-custom-inference-tensorrt-jetson
+#   systemctl daemon-reload
+#   systemctl start object-detection-custom-inference-tensorrt-jetson
 
 [Unit]
 Description=TensorRT Inference (Jetson) — SHM frames → ZeroMQ detections
