@@ -43,13 +43,17 @@ RUN curl -s -L https://nvidia.github.io/libnvidia-container/stable/rpm/nvidia-co
       libnvidia-container1-${NVIDIA_CONTAINER_TOOLKIT_VERSION} && \
     dnf -y clean all
 
+# Triton uses this path to write temporal .engine while creating it
+RUN mkdir /opt/models/ && \
+    ln -s /var/opt/models/ /opt/models/
+
 ### Copy files
 COPY files/ /
 
 ### Copy model (split to create a new layer -> smaller upgrades)
 COPY models/model.onnx /usr/local/share/models/model.onnx
 # If you want to speed up the start, copy the .engine too
-#COPY models/model.engine /usr/local/share/models/model.engine
+COPY models/model.engine /usr/local/share/models/model.engine
 
 
 RUN chmod -R 600 /etc/NetworkManager/system-connections/ 
