@@ -1,17 +1,3 @@
-# ~/.config/containers/systemd/object-detection-custom-inference-tensorrt-jetson.container
-# or /etc/containers/systemd/object-detection-custom-inference-tensorrt-jetson.container (system-wide)
-#
-# TensorRT inference for NVIDIA Jetson (JetPack 6.x, aarch64).
-# Uses the L4T TensorRT base — optimised for Tegra SoC (Orin NX / AGX / Nano Super).
-# For desktop/server GPU (x86_64 or generic arm64), use object-detection-custom-inference-tensorrt.container.
-#
-# Bundled model is converted to a .engine on first start (~5 min on Jetson).
-# The volume below persists the engine so subsequent starts are instant.
-#
-# Enable:
-#   systemctl daemon-reload
-#   systemctl start object-detection-custom-inference-tensorrt-jetson
-
 [Unit]
 Description=TensorRT Inference (Jetson) — SHM frames → ZeroMQ detections
 
@@ -22,7 +8,7 @@ After=network.target object-detection-custom-model-seeder.service
 
 [Container]
 Image=quay.io/luisarizmendi/object-detection-custom-inference-tensorrt-jetson:latest
-ContainerName=object-detection-custom-inference-tensorrt-jetson
+ContainerName=app-object-detection-custom-inference-tensorrt-jetson
 PodmanArgs=--group-add=keep-groups
 
 Volume=/dev/shm:/dev/shm

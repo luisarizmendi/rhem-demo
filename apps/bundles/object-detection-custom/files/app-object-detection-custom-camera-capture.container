@@ -1,20 +1,10 @@
-# ~/.config/containers/systemd/object-detection-custom-camera-capture.container
-# or /etc/containers/systemd/object-detection-custom-camera-capture.container (system-wide)
-#
-# Auto-detects USB cameras via v4l2-ctl (format/resolution/fps).
-# Falls back to looping video files from VID_DIR if no camera is found.
-#
-# Enable:
-#   systemctl daemon-reload
-#   systemctl start object-detection-custom-camera-capture
-
 [Unit]
 Description=Camera Capture — USB cam (auto-detect) or video fallback → shared memory
 After=network.target
 
 [Container]
 Image=quay.io/luisarizmendi/object-detection-custom-camera-capture:latest
-ContainerName=object-detection-custom-camera-capture
+ContainerName=app-object-detection-custom-camera-capture
 
 PodmanArgs=--group-add=keep-groups
 

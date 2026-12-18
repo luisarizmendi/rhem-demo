@@ -6,7 +6,7 @@ After=network.target
 
 [Container]
 Image=quay.io/luisarizmendi/object-detection-custom-stream-viewer:latest
-ContainerName=object-detection-custom-stream-viewer
+ContainerName=app-object-detection-custom-stream-viewer
 
 Volume=/dev/shm:/dev/shm
 Network=host
