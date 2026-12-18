@@ -2,7 +2,7 @@
 Description=Copy the config-seeder model payload to the host
 
 [Container]
-Image=quay.io/luisarizmendi/object-detection-custom-model:onxx-engine-nano-v2
+Image=quay.io/luisarizmendi/object-detection-custom-model:onxx-engine-nano-v1
 ContainerName=app-object-detection-custom-model
 Volume=/var/lib/models:/host-output:Z
 
