@@ -49,7 +49,7 @@ Environment=EXIT_ON_HOST_CAMERA=1
 [Service]
 Restart=always
 RestartSec=3
-ExecStartPre=-/usr/bin/systemctl daemon-reload
+ExecStartPre=/usr/bin/install -d -m 0755 /usr/local/share/videos
 
 [Install]
 WantedBy=default.target
