@@ -16,14 +16,15 @@ remote-access-service:
 
 
 
-system-info: [hostname, kernel, distroName, distroVersion, distroId, productName, productSerial, productUuid, biosVendor, biosVendor, netInterfaceDefault, netIpDefault, netMacDefault, gpu, memoryTotalKb, cpuCores, cpuProcessors, cpuModel]
-system-info-custom: [deviceVirtualization]
+#system-info: [hostname, kernel, distroName, distroVersion, distroId, productName, productSerial, productUuid, biosVendor, biosVendor, netInterfaceDefault, netIpDefault, netMacDefault, gpu, memoryTotalKb, cpuCores, cpuProcessors, cpuModel]
+#system-info-custom: [deviceVirtualization]
 #label-from-systeminfo:
 #  arch: architecture
 #  os-name: distroName
 #  os-version: distroVersion
-label-from-systeminfo:
-  site: customInfo.deviceRegion
+#label-from-systeminfo:
+#  site: customInfo.deviceRegion
 default-labels:
   fleet: jetson
   env: demo
+  image: nvidia-jetson-object-detection-root
