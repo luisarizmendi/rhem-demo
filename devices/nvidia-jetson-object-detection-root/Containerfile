@@ -44,8 +44,8 @@ RUN curl -s -L https://nvidia.github.io/libnvidia-container/stable/rpm/nvidia-co
     dnf -y clean all
 
 # Triton uses this path to write temporal .engine while creating it
-RUN mkdir /opt/models/ && \
-    ln -s /var/opt/models/ /opt/models/
+RUN mkdir -p /var/opt/models && \
+    ln -sT /var/opt/models /opt/models
 
 ### Copy files
 COPY files/ /
