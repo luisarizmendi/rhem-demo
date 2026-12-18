@@ -54,7 +54,7 @@ COPY files/ /
 ### Copy model (split to create a new layer -> smaller upgrades)
 COPY models/model.onnx /usr/local/share/models/model.onnx
 # If you want to speed up the start, copy the .engine too
-#COPY models/model.engine /usr/local/share/models/model.engine
+COPY models/model.engine /usr/local/share/models/model.engine
 
 
 

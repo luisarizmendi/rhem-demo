@@ -50,7 +50,11 @@ Environment=EXIT_ON_HOST_CAMERA=1
 [Service]
 Restart=always
 RestartSec=3
+
+# This might seem to not having sense, but it is required to load the /dev/video*
+# (it is optional with AddDevice=- and sometimes that check is before the device load)
 ExecStartPre=-/usr/bin/systemctl --user daemon-reload
+
 
 [Install]
 WantedBy=default.target
