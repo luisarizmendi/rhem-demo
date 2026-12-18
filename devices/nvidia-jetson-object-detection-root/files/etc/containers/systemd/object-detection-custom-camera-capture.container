@@ -50,13 +50,10 @@ Environment=EXIT_ON_HOST_CAMERA=1
 Restart=always
 RestartSec=3
 
-# Sometimes it starts before the /dev/video device is ready
-ExecStartPre=/usr/bin/bash -c '\
-for i in {1..15}; do \
-  test -c /dev/video0 && exit 0; \
-  sleep 1; \
-done; \
-exit 0'
+# This might seem to not having sense, but it is required to load the /dev/video*
+# (it is optional with AddDevice=- and sometimes that check is before the device load)
+ExecStartPre=-/usr/bin/systemctl daemon-reload
+
 
 [Install]
 WantedBy=default.target
