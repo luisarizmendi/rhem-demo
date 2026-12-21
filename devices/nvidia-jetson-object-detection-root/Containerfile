@@ -1,9 +1,16 @@
 FROM registry.redhat.io/nvidia/nvidia-jetpack-for-rhel10:7.2.1_6.12.0-211.72.1_110226170017
 
 
+ARG BASE_IMAGE_RELEASE='10'
+ARG RHEM_RELEASE='1.4'
+
+
 ################################################################################
 # Additional packages
-RUN dnf -y install \
+
+RUN dnf config-manager \
+        --set-enabled rhel-${BASE_IMAGE_RELEASE}-for-$(arch)-extensions-rpms && \
+    dnf -y install \
             fuse-overlayfs \
             NetworkManager-wifi \
             curl \
@@ -89,10 +96,7 @@ RUN /usr/local/bin/embed_image.sh quay.io/luisarizmendi/object-detection-custom-
 ################################################################################
 #Red Hat Edge Manager
 #################################################################################
-#
-ARG BASE_IMAGE_RELEASE='10'
-ARG RHEM_RELEASE='1.4'
-#
+
 RUN dnf config-manager \
         --set-enabled edge-manager-${RHEM_RELEASE}-for-rhel-${BASE_IMAGE_RELEASE}-$(uname -m)-rpms && \
     dnf -y install flightctl-agent flightctl-cli && \
