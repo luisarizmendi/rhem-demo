@@ -15,6 +15,7 @@ remote-access-service:
 
 
 
+
 #system-info: [hostname, kernel, distroName, distroVersion, distroId, productName, productSerial, productUuid, biosVendor, biosVendor, netInterfaceDefault, netIpDefault, netMacDefault, gpu, memoryTotalKb, cpuCores, cpuProcessors, cpuModel]
 #system-info-custom: [deviceVirtualization]
 #label-from-systeminfo:
@@ -26,4 +27,4 @@ remote-access-service:
 default-labels:
   fleet: jetson
   env: demo
-  image: nvidia-jetson
+  image: nvidia-jetson-object-detection-root
