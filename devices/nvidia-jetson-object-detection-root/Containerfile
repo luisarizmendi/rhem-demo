@@ -42,7 +42,6 @@ RUN curl -s -L https://nvidia.github.io/libnvidia-container/stable/rpm/nvidia-co
       libnvidia-container-tools-${NVIDIA_CONTAINER_TOOLKIT_VERSION} \
       libnvidia-container1-${NVIDIA_CONTAINER_TOOLKIT_VERSION} && \
     dnf -y clean all
-
     
 ### Copy files
 COPY files/ /
