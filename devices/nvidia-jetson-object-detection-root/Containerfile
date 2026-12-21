@@ -66,6 +66,7 @@ RUN pip3 install -U jetson-stats && \
 ############ Script permissions and systemd enable ############
 RUN chmod 755 /usr/local/bin/embed_image.sh && \
     chmod 755 /usr/local/bin/copy_embedded_images.sh && \
+    chmod 755 /usr/local/bin/camera-quadlet-refresh.sh && \
     systemctl enable copy-embedded-images.service
 
 ############ Images to embed ############

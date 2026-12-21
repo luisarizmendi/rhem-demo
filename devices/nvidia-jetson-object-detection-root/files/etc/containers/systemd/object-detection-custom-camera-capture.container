@@ -22,11 +22,10 @@ Volume=/dev/shm:/dev/shm
 # Uncomment to enable video file fallback:
 Volume=/usr/local/share/videos:/videos:ro
 
-# Pass all video devices so auto-detection works.
-# Restrict to a specific device if preferred.
-# Hypen included to make the container run even if the device is missing
-AddDevice=-/dev/video0
-# AddDevice=-/dev/video1
+# Video devices are NOT listed here on purpose: Quadlet evaluates AddDevice= when
+# the unit is generated (before the USB camera exists). They are added at runtime by
+# /usr/local/bin/camera-quadlet-refresh.sh through a drop-in in
+# /run/containers/systemd/object-detection-custom-camera-capture.container.d/
 
 Network=host
 SecurityLabelDisable=true
@@ -49,10 +48,6 @@ Environment=EXIT_ON_HOST_CAMERA=1
 [Service]
 Restart=always
 RestartSec=3
-
-# This might seem to not having sense, but it is required to load the /dev/video*
-# (it is optional with AddDevice=- and sometimes that check is before the device load)
-ExecStartPre=-/usr/bin/systemctl daemon-reload
 
 
 [Install]
