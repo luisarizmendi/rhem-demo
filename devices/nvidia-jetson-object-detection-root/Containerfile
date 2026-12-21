@@ -51,8 +51,9 @@ COPY models/model.onnx /usr/local/share/models/model.onnx
 # If you want to speed up the start, copy the .engine too
 COPY models/model.engine /usr/local/share/models/model.engine
 
-RUN chmod 755 /usr/local/bin/camera-quadlet-refresh.sh && \
-    chmod -R 600 /etc/NetworkManager/system-connections/ && \
+RUN chmod -R 600 /etc/NetworkManager/system-connections/ && \
+    chmod +x /usr/local/bin/* && \
+    chmod 755 /usr/local/bin/camera-quadlet-refresh.sh && \
     systemctl enable first-boot.service 
 
 ### JETSON MAXN_SUPER BY DEFAULT   
