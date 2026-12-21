@@ -41,9 +41,13 @@ Restart=always
 RestartSec=3
 ExecStartPre=/usr/bin/install -d -m 0755 /var/share/videos
 
-# This might seem to not having sense, but it is required to load the /dev/video*
-# (it is optional with AddDevice=- and sometimes that check is before the device load)
-ExecStartPre=-/usr/bin/systemctl daemon-reload
+# Sometimes it starts before the /dev/video device is ready
+ExecStartPre=/usr/bin/bash -c '\
+for i in {1..15}; do \
+  test -c /dev/video0 && exit 0; \
+  sleep 1; \
+done; \
+exit 0'
 
 
 
