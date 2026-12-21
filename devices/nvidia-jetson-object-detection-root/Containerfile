@@ -21,12 +21,31 @@ RUN dnf -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-${B
     rm -rf /var/{cache,log} /var/lib/{dnf,rhsm} && \
     systemctl enable podman.service
 
+## RHEM Telemetry
+# Install OpenTelemetry Collector
+RUN dnf -y install opentelemetry-collector && \
+    dnf -y clean all && \
+    systemctl enable otelcol.service
+
+# Extract telemetry endpoint and CA certificate from config.yaml
+RUN TELEMETRY_ENDPOINT=$(grep 'server:' /etc/flightctl/config.yaml | \
+      sed 's/.*server: *https:\/\///' | \
+      sed 's/agent-api\./telemetry./' | \
+      sed 's/:7443/:4317/') && \
+    mkdir -p /etc/otelcol/certs && \
+    grep 'certificate-authority-data:' /etc/flightctl/config.yaml | \
+      sed 's/.*certificate-authority-data: *//' | \
+      base64 -d > /etc/otelcol/certs/ca.crt && \
+    mkdir -p /etc/otelcol && \
+    echo "TELEMETRY_ENDPOINT=${TELEMETRY_ENDPOINT}" > /etc/otelcol/otelcol.env
+
 ################################################################################
 # Additional packages
 RUN dnf -y install \
             fuse-overlayfs \
             NetworkManager-wifi \
             curl \
+            stress \
             tmux \
             python3-pip \
             git && \
@@ -42,7 +61,11 @@ RUN curl -s -L https://nvidia.github.io/libnvidia-container/stable/rpm/nvidia-co
       libnvidia-container-tools-${NVIDIA_CONTAINER_TOOLKIT_VERSION} \
       libnvidia-container1-${NVIDIA_CONTAINER_TOOLKIT_VERSION} && \
     dnf -y clean all
-    
+
+# Create the GPU group to access the GPU
+RUN groupadd -r -g 1980 gpu && \
+    usermod -aG gpu root 
+
 ### Copy files
 COPY files/ /
 
@@ -54,8 +77,12 @@ COPY models/model.engine /usr/local/share/models/model.engine
 RUN chmod -R 600 /etc/NetworkManager/system-connections/ && \
     chmod +x /usr/local/bin/* && \
     chmod 755 /usr/local/bin/camera-quadlet-refresh.sh && \
-    systemctl enable first-boot.service 
-
+    systemctl enable first-boot.service && \
+    systemctl enable tegra-dev-perms.service && \
+    chmod 755 /etc/greenboot/check/required.d/*.sh \
+              /etc/greenboot/check/wanted.d/*.sh \
+              /etc/greenboot/red.d/*.sh
+    
 ### JETSON MAXN_SUPER BY DEFAULT   
 RUN chmod 755 /usr/local/bin/nvpmodel-maxn-super.sh && \
     systemctl enable nvpmodel-maxn-super.service
