@@ -43,6 +43,7 @@ RUN curl -s -L https://nvidia.github.io/libnvidia-container/stable/rpm/nvidia-co
       libnvidia-container1-${NVIDIA_CONTAINER_TOOLKIT_VERSION} && \
     dnf -y clean all
 
+    
 ### Copy files
 COPY files/ /
 
@@ -51,10 +52,13 @@ COPY models/model.onnx /usr/local/share/models/model.onnx
 # If you want to speed up the start, copy the .engine too
 COPY models/model.engine /usr/local/share/models/model.engine
 
-
 RUN chmod 755 /usr/local/bin/camera-quadlet-refresh.sh && \
     chmod -R 600 /etc/NetworkManager/system-connections/ && \
     systemctl enable first-boot.service 
+
+### JETSON MAXN_SUPER BY DEFAULT   
+RUN chmod 755 /usr/local/bin/nvpmodel-maxn-super.sh && \
+    systemctl enable nvpmodel-maxn-super.service
 
 ### Install jtop
 RUN pip3 install -U jetson-stats && \
