@@ -48,9 +48,9 @@ RUN chmod -R 600 /etc/NetworkManager/system-connections/ && \
     chmod 755 /usr/local/bin/camera-quadlet-refresh.sh && \
     systemctl enable first-boot.service && \
     systemctl enable tegra-dev-perms.service && \
-    chmod 755 /etc/greenboot/check/required.d/*.sh \
-              /etc/greenboot/check/wanted.d/*.sh \
-              /etc/greenboot/red.d/*.sh
+    chmod 755 /usr/lib/greenboot/check/required.d/*.sh \
+              /usr/lib/greenboot/check/wanted.d/*.sh \
+              /usr/lib/greenboot/red.d/*.sh
     
 ### JETSON MAXN_SUPER BY DEFAULT   
 RUN chmod 755 /usr/local/bin/nvpmodel-maxn-super.sh && \
