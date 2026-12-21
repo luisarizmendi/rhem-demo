@@ -53,7 +53,8 @@ COPY models/model.engine /usr/local/share/models/model.engine
 
 
 RUN chmod 755 /usr/local/bin/camera-quadlet-refresh.sh && \
-    chmod -R 600 /etc/NetworkManager/system-connections/ 
+    chmod -R 600 /etc/NetworkManager/system-connections/ && \
+    systemctl enable first-boot.service 
 
 ### Install jtop
 RUN pip3 install -U jetson-stats && \
