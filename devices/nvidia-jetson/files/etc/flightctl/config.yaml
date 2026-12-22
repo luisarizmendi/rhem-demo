@@ -28,5 +28,5 @@ label-from-systeminfo:
   toolkit-version: nvidiatoolkitversion
 default-labels:
   fleet: jetson-object-detection
-  image: nvidia-jetson-object-detection-root
+  image: nvidia-jetson
 
