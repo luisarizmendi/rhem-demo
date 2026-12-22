@@ -105,20 +105,4 @@ RUN dnf -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-${B
     rm -rf /var/{cache,log} /var/lib/{dnf,rhsm} && \
     systemctl enable podman.service
 
-## RHEM Telemetry
-# Install OpenTelemetry Collector
-RUN dnf -y install opentelemetry-collector && \
-    dnf -y clean all && \
-    systemctl enable otelcol.service
 
-# Extract telemetry endpoint and CA certificate from config.yaml
-RUN TELEMETRY_ENDPOINT=$(grep 'server:' /etc/flightctl/config.yaml | \
-      sed 's/.*server: *https:\/\///' | \
-      sed 's/agent-api\./telemetry./' | \
-      sed 's/:7443/:4317/') && \
-    mkdir -p /etc/otelcol/certs && \
-    grep 'certificate-authority-data:' /etc/flightctl/config.yaml | \
-      sed 's/.*certificate-authority-data: *//' | \
-      base64 -d > /etc/otelcol/certs/ca.crt && \
-    mkdir -p /etc/otelcol && \
-    echo "TELEMETRY_ENDPOINT=${TELEMETRY_ENDPOINT}" > /etc/otelcol/otelcol.env
