@@ -96,6 +96,7 @@ RUN dnf config-manager \
     dnf -y clean all && \
     systemctl enable flightctl-agent.service && \
     systemctl mask bootc-fetch-apply-updates.timer && \
+    mkdir -p /usr/lib/flightctl/custom-info.d && \
     chmod +x /usr/lib/flightctl/custom-info.d/* 
 
 ### Optional: To enable podman-compose application support, uncomment below
