@@ -24,10 +24,7 @@ RUN chmod 755 /usr/local/bin/camera-quadlet-refresh.sh && \
 # Create user and groups for the rootless containers
 RUN useradd -M -d /var/home/detector detector && \
 #    grep video /usr/lib/group | tee -a /etc/group && \
-    usermod -aG video detector
-
-# add user to the GPU group
-RUN usermod -aG gpu detector 
+    usermod -aG video,gpu detector
 
 # Environment required by systemctl --user
 RUN cat > /etc/profile.d/xdg-runtime-dir.sh << 'EOF'
