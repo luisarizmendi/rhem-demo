@@ -4,4 +4,4 @@ Description=Rebuild video device list for the camera-capture container
 
 [Service]
 Type=oneshot
-ExecStart=/usr/local/bin/camera-quadlet-refresh.sh
+ExecStart=/usr/local/bin/camera-quadlet-refresh-user.sh

@@ -16,15 +16,16 @@ remote-access-service:
 
 
 
+
 system-info: [hostname, kernel, distroName, distroVersion, distroId, productName, productSerial, productUuid, biosVendor, biosVendor, netInterfaceDefault, netIpDefault, netMacDefault, gpu, memoryTotalKb, cpuCores, cpuProcessors, cpuModel]
-system-info-custom: [jetpackversion, cudaversion, nvidiatoolkitversion]
+system-info-custom: [location, jetpackversion, cudaversion, nvidiatoolkitversion]
 label-from-systeminfo:
   os-name: distroName
   os-version: distroVersion
-label-from-systeminfo:
-  jetpack-version: jetpackversion
-  cuda-version: cudaversion
-  toolkit-version: nvidiatoolkitversion
+  location: customInfo.location
+  jetpack-version: customInfo.jetpackversion
+  cuda-version: customInfo.cudaversion
+  toolkit-version: customInfo.nvidiatoolkitversion
 default-labels:
   fleet: jetson-object-detection-embed
   image: nvidia-jetson-object-detection
