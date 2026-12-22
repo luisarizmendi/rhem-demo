@@ -30,6 +30,8 @@ RUN curl -s -L https://nvidia.github.io/libnvidia-container/stable/rpm/nvidia-co
       libnvidia-container1-${NVIDIA_CONTAINER_TOOLKIT_VERSION} && \
     dnf -y clean all
 
+# Create the GPU group to access the GPU
+RUN groupadd -r -g 1980 gpu
    
 ### Copy files
 COPY files/ /
@@ -37,6 +39,7 @@ COPY files/ /
 RUN chmod -R 600 /etc/NetworkManager/system-connections/ && \
     chmod +x /usr/local/bin/* && \
     systemctl enable first-boot.service && \
+    systemctl enable tegra-dev-perms.service && \
     chmod 755 /usr/lib/greenboot/check/required.d/*.sh \
               /usr/lib/greenboot/check/wanted.d/*.sh \
               /usr/lib/greenboot/red.d/*.sh
