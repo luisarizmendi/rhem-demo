@@ -22,11 +22,12 @@ ContainerName=object-detection-custom-inference-tensorrt-jetson
 PodmanArgs=--group-add=keep-groups
 
 Volume=/dev/shm:/dev/shm
+
 # Persist the built .engine across restarts (write access required):
 # If you want use read/write:
-Volume=/var/shared/models:/opt/models
+#Volume=/var/shared/models:/opt/models
 # or if you want to fix the model to the bootc image:
-#Volume=/usr/local/share/models:/opt/models
+Volume=/usr/local/share/models:/opt/models
 
 AddDevice=nvidia.com/gpu=all
 Network=host
