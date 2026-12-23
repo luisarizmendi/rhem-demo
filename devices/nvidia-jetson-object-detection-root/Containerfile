@@ -43,7 +43,3 @@ RUN /usr/local/bin/embed_image.sh quay.io/luisarizmendi/object-detection-custom-
 
 # Fails wanted
 #RUN mkdir -p usr/lib/greenboot-demo/ && touch /usr/lib/greenboot-demo/fail-wanted
-
-
-
-
