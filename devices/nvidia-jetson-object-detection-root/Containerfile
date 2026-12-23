@@ -39,7 +39,7 @@ RUN /usr/local/bin/embed_image.sh quay.io/luisarizmendi/object-detection-custom-
 # This is to demo auto-rollback based on greenboot script failures (/usr/lib/greenboot)
 
 # Fails required
-#RUN touch /usr/lib/greenboot-demo/fail-required
+RUN touch /usr/lib/greenboot-demo/fail-required
 
 # Fails wanted
 #RUN then touch /usr/lib/greenboot-demo/fail-wanted
