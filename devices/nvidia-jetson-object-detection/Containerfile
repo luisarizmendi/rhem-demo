@@ -11,6 +11,7 @@ COPY models/model.onnx /usr/local/share/models/model.onnx
 COPY models/model.engine /usr/local/share/models/model.engine
 
 RUN chmod 755 /usr/local/bin/* && \
+    mkdir -p /etc/systemd/user/default.target.wants && \
     ln -s /usr/lib/systemd/user/camera-quadlet-refresh-user.service \
             /etc/systemd/user/default.target.wants/camera-quadlet-refresh-user.service && \
     chmod 755 /usr/lib/greenboot/check/required.d/*.sh \
