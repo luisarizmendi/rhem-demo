@@ -10,7 +10,7 @@ COPY models/model.onnx /usr/local/share/models/model.onnx
 # If you want to speed up the start, copy the .engine too
 COPY models/model.engine /usr/local/share/models/model.engine
 
-RUN chmod 755 /usr/local/bin/camera-quadlet-refresh.sh && \
+RUN chmod 755 /usr/local/bin/* && \
     systemctl enable camera-quadlet-refresh.service && \
     chmod 755 /usr/lib/greenboot/check/required.d/*.sh \
               /usr/lib/greenboot/check/wanted.d/*.sh \
