@@ -15,7 +15,13 @@ receivers:
             - ^cni.*$
       paging: {}
       processes: {}
-      process: {}
+      process:
+        # Ignore executable lookup errors for kernel threads.
+        mute_process_exe_error: true
+        # Ignore user lookup errors for container users.
+        mute_process_user_error: true
+        # Skip short-lived processes.
+        scrape_process_delay: 5s
       system: {}
       filesystem:
         # Do not publish transient kernel or container-overlay filesystems.

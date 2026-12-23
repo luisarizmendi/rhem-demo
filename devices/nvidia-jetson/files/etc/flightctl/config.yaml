@@ -26,6 +26,6 @@ label-from-systeminfo:
   cuda-version: customInfo.cudaversion
   toolkit-version: customInfo.nvidiatoolkitversion
 default-labels:
-  fleet: jetson-object-detection
+  fleet: jetson
   image: nvidia-jetson
 

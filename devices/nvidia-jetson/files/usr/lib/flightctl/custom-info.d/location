@@ -5,13 +5,15 @@ set -euo pipefail
 # Available fields:
 # ip, city, region, country, country_code, continent,
 # latitude, longitude, timezone, postal, org, asn
-RETURN_FIELDS=(city region country)
+
+#RETURN_FIELDS=(city region country)
+RETURN_FIELDS=(city)
 
 command -v curl >/dev/null || { echo "ERROR: curl is required" >&2; exit 1; }
 command -v jq   >/dev/null || { echo "ERROR: jq is required (dnf install -y jq)" >&2; exit 1; }
 
 for URL in "https://ipapi.co/json/" "https://ipwho.is/"; do
-  JSON=$(curl -4 --connect-timeout 5 --max-time 12 -fsSL "$URL") || continue
+  JSON=$(curl -4 -k --connect-timeout 5 --max-time 12 -fsSL "$URL") || continue
 
   if ! jq -e 'if (.success? == false) then false else (.ip? != null) end' \
       >/dev/null <<<"$JSON"; then
@@ -51,14 +53,14 @@ for URL in "https://ipapi.co/json/" "https://ipwho.is/"; do
   RESULT=()
   for FIELD in "${RETURN_FIELDS[@]}"; do
     if [[ -v "LOCATION[$FIELD]" ]]; then
-      RESULT+=("${LOCATION[$FIELD]}")
+      RESULT+=("${LOCATION[$FIELD]// /_}")
     else
       echo "ERROR: unsupported return field: $FIELD" >&2
       exit 1
     fi
   done
 
-  (IFS=', '; echo "${RESULT[*]}")
+  (IFS=' '; echo "${RESULT[*]}")
   exit 0
 done
 

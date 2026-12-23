@@ -98,8 +98,12 @@ RUN dnf -y install opentelemetry-collector && \
 # Extract telemetry endpoint and CA certificate from config.yaml
 RUN TELEMETRY_ENDPOINT=$(grep 'server:' /etc/flightctl/config.yaml | \
       sed 's/.*server: *https:\/\///' | \
-      sed 's/agent-api\./telemetry./' | \
-      sed 's/:7443/:4317/') && \
+      sed 's/agent-api\./telemetry./') && \
+    if [[ "$TELEMETRY_ENDPOINT" =~ :[0-9]+/?$ ]]; then \
+        TELEMETRY_ENDPOINT="${TELEMETRY_ENDPOINT%:*}:4317"; \
+    else \
+        TELEMETRY_ENDPOINT="${TELEMETRY_ENDPOINT%/}:443"; \
+    fi && \
     mkdir -p /etc/otelcol/certs && \
     grep 'certificate-authority-data:' /etc/flightctl/config.yaml | \
       sed 's/.*certificate-authority-data: *//' | \
