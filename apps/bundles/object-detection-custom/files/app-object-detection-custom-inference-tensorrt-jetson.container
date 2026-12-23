@@ -5,7 +5,6 @@ Description=TensorRT Inference (Jetson) — SHM frames → ZeroMQ detections
 Requires=object-detection-custom-model-seeder.service
 After=network.target object-detection-custom-model-seeder.service
 
-
 [Container]
 Image=quay.io/luisarizmendi/object-detection-custom-inference-tensorrt-jetson:latest
 ContainerName=app-object-detection-custom-inference-tensorrt-jetson
